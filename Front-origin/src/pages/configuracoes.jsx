@@ -606,7 +606,7 @@ function Configuracoes({ sair }) {
 
                         <h3>1. Objetivo do sistema</h3>
                         <p>
-                            O Agreste Têxtil é um sistema desenvolvido para
+                            O carcará ponto a ponto é um sistema desenvolvido para
                             auxiliar no gerenciamento de atividades
                             empresariais do setor têxtil, incluindo pedidos,
                             produção, estoque, logística e relatórios.

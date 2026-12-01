@@ -1,2 +1,11 @@
+<<<<<<< HEAD
 
 /Backups/
+=======
+﻿/Backups/
+**/node_modules/
+**/dist/
+**/.env
+**/.env.*
+!**/.env.example
+>>>>>>> 674081f (Reorganiza frontend em Front-origin e atualiza deploy)

@@ -33,7 +33,7 @@ function Login({ onLogin }) {
                     <img
                         className="logoo"
                         src="/P.I-Agreste-t-xtil/logo.png"
-                        alt="Logo Carcará Tech"
+                        alt="Logo Carcará Ponto a Ponto"
                     />
 
                     <div className="loginApresentacao">
@@ -53,7 +53,7 @@ function Login({ onLogin }) {
 
                     <div className="loginConteudo">
 
-                        <h2>Bem-vindo ao Carcará Tech</h2>
+                        <h2>Bem-vindo ao Carcará Ponto a Ponto</h2>
 
                         <h3>Entre na sua conta para continuar.</h3>
 

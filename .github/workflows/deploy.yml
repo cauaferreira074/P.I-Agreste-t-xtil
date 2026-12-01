@@ -1,4 +1,4 @@
-
+﻿
 name: Deploy React to GitHub Pages
 
 on:
@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Baixar repositório
+      - name: Baixar repositÃ³rio
         uses: actions/checkout@v4
 
       - name: Configurar Node
@@ -28,20 +28,20 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: Front-princ/package-lock.json
+          cache-dependency-path: Front-origin/package-lock.json
 
-      - name: Instalar dependências
+      - name: Instalar dependÃªncias
         run: npm ci
-        working-directory: Front-princ
+        working-directory: Front-origin
 
-      - name: Gerar versão de produção
+      - name: Gerar versÃ£o de produÃ§Ã£o
         run: npm run build
-        working-directory: Front-princ
+        working-directory: Front-origin
 
-      - name: Preparar publicação
+      - name: Preparar publicaÃ§Ã£o
         uses: actions/upload-pages-artifact@v4
         with:
-          path: Front-princ/dist
+          path: Front-origin/dist
   deploy:
     environment:
       name: github-pages
