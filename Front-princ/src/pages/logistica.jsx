@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import AcompanhamentoLogistica from "./acompanhamentoLogistica";
+import AcompanhamentoLogistica from "../components/logistics/AcompanhamentoLogistica";
 
 
 const etapasLogistica = [

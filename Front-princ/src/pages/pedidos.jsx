@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import Acompanhamento from "./acompanhamento";
+import Acompanhamento from "../components/orders/Acompanhamento";
 
 const statusDisponiveis = [
   { valor: "recebido", nome: "Recebido" },

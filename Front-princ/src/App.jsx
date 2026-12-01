@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
-import './App.css';
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Cadastro from "./pages/pages/cadastro";
+import Cadastro from "./pages/auth/Cadastro";
 import Login from "./pages/login";
 import Dashboard from "./pages/dashboard";
 import Pedidos from "./pages/pedidos";
@@ -16,37 +15,70 @@ import Notificacoes from "./pages/notificacoes";
 function Sistema() {
 
 
-  const [autenticado, setAutenticado] = useState(false);
 
+  const CONTA_ADMIN = {
+    email: "adminadmin@gmail.com",
+    senha: "admin123",
+    perfil: "admin",
+    nome: "Administrador"
+  };
 
+  const [usuarioAtual, setUsuarioAtual] = useState(() => {
+    const sessao = localStorage.getItem("agreste_sessao");
+    return sessao ? JSON.parse(sessao) : null;
+  });
 
+  const autenticado = Boolean(usuarioAtual);
 
   function sair() {
-    setAutenticado(false);
+    localStorage.removeItem("agreste_sessao");
+    setUsuarioAtual(null);
     setPagina("Dashboard");
   }
 
   function verificarLogin(email, senha) {
+    const emailFormatado = email.trim().toLowerCase();
+
+    // Verificar conta administrativa
+    if (
+      emailFormatado === CONTA_ADMIN.email &&
+      senha === CONTA_ADMIN.senha
+    ) {
+      const admin = {
+        nome: CONTA_ADMIN.nome,
+        email: CONTA_ADMIN.email,
+        perfil: CONTA_ADMIN.perfil
+      };
+
+      localStorage.setItem("agreste_sessao", JSON.stringify(admin));
+      setUsuarioAtual(admin);
+      return;
+    }
+
+    // Verificar usuários cadastrados
     const usuariosSalvos = JSON.parse(
       localStorage.getItem("agreste_usuarios") || "[]"
     );
 
     const usuarioEncontrado = usuariosSalvos.find(
       usuario =>
-        usuario.email === email.trim().toLowerCase() &&
+        usuario.email === emailFormatado &&
         usuario.senha === senha
     );
 
     if (usuarioEncontrado) {
-      setAutenticado(true);
+      const usuario = {
+        ...usuarioEncontrado,
+        perfil: usuarioEncontrado.perfil || "usuario"
+      };
+
+      localStorage.setItem("agreste_sessao", JSON.stringify(usuario));
+      setUsuarioAtual(usuario);
     } else {
       alert("E-mail ou senha incorretos!");
     }
-
-    if (!autenticado) {
-      return <Login onLogin={verificarLogin} />;
-    }
   }
+
 
 
 
@@ -266,7 +298,7 @@ function Sistema() {
 
         <header className="cabecalho">
 
-          <h3>Com a Carcará Tech sua gestão é organizada!</h3>
+          <h3>Com a Carcará ponto a ponto sua gestão é organizada!</h3>
 
           <div className="barra-acoes">
 

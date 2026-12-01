@@ -15,7 +15,7 @@ import {
     Line
 } from "recharts";
 
-import MiniGrafico from "./MiniGrafico";
+import MiniGrafico from "../components/charts/MiniGrafico";
 
 function Dashboard({
     pedidos = [],
