@@ -558,7 +558,7 @@ function Configuracoes({ sair }) {
 
                         <div>
                             <h2>Perguntas frequentes</h2>
-                            <p>Encontre respostas sobre o Agreste Têxtil.</p>
+                            <p>Encontre respostas sobre a carcará ponto a ponto.</p>
                         </div>
                     </div>
 
